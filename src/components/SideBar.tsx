@@ -17,7 +17,7 @@ interface SidebarProps {
 
 const navItems: NavItem[] = [
   { id: "interview", label: "Interview", icon: <FaMicrophoneLines /> },
-  { id: "dashboard", label: "Dashboard", icon: <MdDashboard /> },
+  { id: "my-journey", label: "My Journey", icon: <MdDashboard /> },
 ];
 
 export default function Sidebar({ currentPage, onNavigate }: SidebarProps) {

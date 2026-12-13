@@ -18,7 +18,7 @@ InterviewSpark runs a timed mock interview for the role you're targeting. You an
 - **Four difficulty levels**, from junior to expert, with 4 to 10 questions per session
 - **Scores on six dimensions:** clarity, confidence, relevance, communication, conciseness, and technical depth
 - **A final report** with strengths, weak points, and next steps
-- **A dashboard** that tracks every session and your average by skill
+- **A My Journey** that tracks every session and your average by skill
 
 ## How a session works
 

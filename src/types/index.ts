@@ -8,7 +8,7 @@ export type User = {
 
 export type Page =
   | "landing"
-  | "dashboard"
+  | "my-journey"
   | "interview"
   | "questions"
   | "payment-success"

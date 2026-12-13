@@ -18,7 +18,7 @@ export default function PaymentSuccess() {
       }
 
       if (cancelled) return;
-      router.replace("/interview");
+      router.replace("/my-journey");
     };
 
     handleSuccess();
@@ -43,7 +43,7 @@ export default function PaymentSuccess() {
         <div className="flex items-center justify-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-neutral-500 animate-pulse" />
           <p className="text-xs font-mono text-white uppercase tracking-widest">
-            Redirecting to Dashboard
+            Redirecting to My Journey
           </p>
         </div>
       </div>

@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import jwt from "jsonwebtoken";
 import { AUTH_COOKIE } from "@/lib/auth";
 
-const PROTECTED_ROUTES = ["/interview", "/dashboard", "/payment"];
+const PROTECTED_ROUTES = ["/interview", "/my-journey", "/payment"];
 
 function isAuthenticated(token: string | undefined): boolean {
   if (!token) return false;
@@ -44,7 +44,7 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/interview/:path*", "/dashboard/:path*", "/payment/:path*"],
+  matcher: ["/", "/interview/:path*", "/my-journey/:path*", "/payment/:path*"],
 };
 
 

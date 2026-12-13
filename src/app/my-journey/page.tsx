@@ -19,7 +19,7 @@ const getScoreVariant = (_s: number | string) => ({
 
 const getBarColor = (_s: number) => "bg-neutral-500";
 
-export default function Dashboard() {
+export default function MyJourney() {
   const router = useRouter();
   const { allInterviews, isLoading, interviewsLoading } = useInterview();
   const [sortBy, setSortBy] = useState<
