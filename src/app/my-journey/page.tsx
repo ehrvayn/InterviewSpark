@@ -19,6 +19,111 @@ const getScoreVariant = (_s: number | string) => ({
 
 const getBarColor = (_s: number) => "bg-neutral-500";
 
+const previewSkills = [
+  { label: "Clarity", width: "42%" },
+  { label: "Confidence", width: "64%" },
+  { label: "Relevance", width: "31%" },
+];
+
+function EmptyJourney({ onStart }: { onStart: () => void }) {
+  return (
+    <div className="relative overflow-hidden rounded-4xl border border-neutral-700/50 bg-neutral-900/60 backdrop-blur-sm">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-neutral-600/10 blur-3xl"
+      />
+      <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:p-12">
+        <div className="max-w-xl">
+          <h2 className="font-mono text-3xl font-bold uppercase leading-[1.1] tracking-tight text-white sm:text-4xl">
+            No sessions on record.
+          </h2>
+
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-400">
+            Complete your first practice interview and this space fills up with
+            your scores, strongest competencies, and full session history.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <button
+              onClick={onStart}
+              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-6 py-3 text-sm font-bold text-black transition-all duration-300 hover:bg-white/80 hover:shadow-lg hover:shadow-neutral-500/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Start Your First Session
+              <FaArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </button>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+              Text or voice · Instant scoring
+            </span>
+          </div>
+        </div>
+
+        <div aria-hidden="true" className="relative">
+          <div className="rounded-2xl border border-neutral-700/50 bg-neutral-950/60 p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-4 border-b border-neutral-800 pb-4">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
+                Report Preview
+              </span>
+              <span className="rounded border border-neutral-700/60 bg-neutral-800/40 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-widest text-neutral-500">
+                No Data
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 py-5">
+              {["Score", "Best", "Avg"].map((label) => (
+                <div
+                  key={label}
+                  className="rounded-lg border border-neutral-800 bg-neutral-900/60 p-3"
+                >
+                  <p className="font-mono text-[9px] uppercase tracking-widest text-neutral-600">
+                    {label}
+                  </p>
+                  <p className="mt-2 font-mono text-xl font-bold text-neutral-700">
+                    --
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-4 border-t border-neutral-800 pt-5">
+              {previewSkills.map((skill) => (
+                <div key={skill.label}>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-neutral-500">
+                      {skill.label}
+                    </span>
+                    <span className="font-mono text-[10px] text-neutral-700">
+                      --
+                    </span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-neutral-800/80">
+                    <div
+                      className="h-full rounded-full bg-neutral-700/60"
+                      style={{ width: skill.width }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 flex items-center gap-3 border-t border-neutral-800 pt-5">
+              <div className="h-9 w-9 shrink-0 rounded-lg border border-neutral-800 bg-neutral-900" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="h-2.5 w-28 max-w-full rounded-full bg-neutral-800" />
+                <div className="h-2 w-20 max-w-full rounded-full bg-neutral-900" />
+              </div>
+              <div className="h-6 w-16 shrink-0 rounded border border-neutral-800 bg-neutral-900" />
+            </div>
+          </div>
+
+          <p className="mt-3 text-right font-mono text-[9px] uppercase tracking-[0.2em] text-neutral-600">
+            Example Report Layout
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function MyJourney() {
   const router = useRouter();
   const { allInterviews, isLoading, interviewsLoading } = useInterview();
@@ -112,13 +217,16 @@ export default function MyJourney() {
           <h1 className="min-w-0 wrap-break-word font-mono text-4xl font-bold uppercase text-white sm:text-5xl">
             Your Journey
           </h1>
-          <button
-            onClick={() => router.push("/interview")}
-            className="group inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-black transition-all duration-300 hover:bg-white/80 hover:shadow-lg hover:shadow-neutral-500/30 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
-          >
-            <span>New Session</span>
-            <FaArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </button>
+
+          {allInterviews.length > 0 && (
+            <button
+              onClick={() => router.push("/interview")}
+              className="group inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-black transition-all duration-300 hover:bg-white/80 hover:shadow-lg hover:shadow-neutral-500/30 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+            >
+              <span>New Session</span>
+              <FaArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </button>
+          )}
         </header>
 
         {allInterviews.length > 0 ? (
@@ -222,9 +330,7 @@ export default function MyJourney() {
                       key={h.id ?? i}
                       role="button"
                       tabIndex={0}
-                      onClick={() =>
-                        router.push(`/interview/result/${h.id}`)
-                      }
+                      onClick={() => router.push(`/interview/result/${h.id}`)}
                       onKeyDown={(event) => {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
@@ -262,26 +368,7 @@ export default function MyJourney() {
             </section>
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center px-4 py-16 text-center sm:py-20">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl">
-              <span className="text-3xl">🚀</span>
-            </div>
-            <h3 className="mb-2 text-xl font-bold text-white sm:text-2xl">
-              Ready to level up?
-            </h3>
-            <p className="mb-8 max-w-sm text-sm text-neutral-400">
-              Start your first interview session and begin tracking your
-              performance across technical, behavioral, and case study
-              interviews.
-            </p>
-            <button
-              onClick={() => router.push("/interview")}
-              className="group inline-flex min-h-11 items-center gap-2 rounded-lg px-8 py-3 font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-neutral-500/30 active:scale-95"
-            >
-              <span>Launch First Session</span>
-              <FaArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </button>
-          </div>
+          <EmptyJourney onStart={() => router.push("/interview")} />
         )}
       </div>
     </div>

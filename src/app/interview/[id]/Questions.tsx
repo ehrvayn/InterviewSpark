@@ -80,8 +80,8 @@ function Questions({
   }, [transcript, listening, setAnswer]);
 
   return (
-    <div className="min-h-screen text-neutral-100 lg:pl-80 overflow-hidden">
-      <div className="relative z-10 w-full mt-12 lg:mt-0 max-w-5xl mx-auto px-4 md:px-8 pt-6 pb-12">
+    <div className="min-h-screen text-neutral-100 overflow-hidden">
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-2 md:px-8 pt-6 pb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-neutral-700/50 pb-8">
           <div className="space-y-4">
             <div className="flex items-center gap-2 flex-wrap">
@@ -128,20 +128,20 @@ function Questions({
           {!score ? (
             <div className="space-y-4">
               {!question ? (
-                <div className="bg-neutral-800/40 border border-neutral-700/50 rounded-xl p-8 backdrop-blur-sm">
+                <div className="bg-neutral-800/40 border border-neutral-700/50 rounded-xl sm:p-8 backdrop-blur-sm">
                   <Skeleton />
                 </div>
               ) : (
-                <div className="bg-neutral-800/40 border border-neutral-700/50 rounded-xl p-8 backdrop-blur-sm relative overflow-hidden">
+                <div className="bg-neutral-800/40 border border-neutral-700/50 rounded-xl p-3 sm:p-8 backdrop-blur-sm relative overflow-hidden">
                   <div className="absolute top-0 right-0 p-4 opacity-5">
-                    <FaRobot size={80} />
+                    <FaRobot className="w-auto h-14 sm:h-20" />
                   </div>
-                  <div className="flex items-center gap-3 mb-6">
+                  <div className="flex items-center gap-1 sm:gap-3 mb-3 sm:mb-6">
                     <div className="w-10 h-10 flex items-center justify-center">
                       <img
                         src={Logo.src}
                         alt="InterviewSpark"
-                        className="w-full h-full object-cover rounded-lg"
+                        className="w-auto h-8 sm:h-10 object-cover rounded-lg"
                       />
                     </div>
                     <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">
@@ -154,7 +154,7 @@ function Questions({
                 </div>
               )}
 
-              <div className="bg-neutral-800/40 border border-neutral-700/50 rounded-xl p-8 backdrop-blur-sm">
+              <div className="bg-neutral-800/40 border border-neutral-700/50 rounded-xl px-3 py-4 sm:p-8 backdrop-blur-sm">
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-neutral-700/30 border border-neutral-700/50 flex items-center justify-center text-neutral-400">

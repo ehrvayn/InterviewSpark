@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
 import api from "@/lib/api";
-import Loading from "@/components/Loading";
+import InterviewSkeleton from "@/components/interview/InterviewSkeleton";
 import { useInterview } from "@/context/InterviewContext";
 import {
   clearActiveInterviewId,
@@ -232,7 +232,7 @@ function InterviewSession() {
     );
   }
 
-  if (!activeSession?.question) return <Loading />;
+  if (!activeSession?.question) return <InterviewSkeleton />;
 
   return (
     <Questions
@@ -245,7 +245,7 @@ function InterviewSession() {
 
 export default function InterviewSessionPage() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<InterviewSkeleton />}>
       <InterviewSession />
     </Suspense>
   );
