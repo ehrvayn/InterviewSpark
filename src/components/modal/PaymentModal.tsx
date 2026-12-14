@@ -1,8 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
-import { MdClose, MdCheckCircle, MdSecurity } from "react-icons/md";
+import { useEffect } from "react";
+import { MdClose, MdCheckCircle, MdSecurity, MdOutlineInfo } from "react-icons/md";
 import { usePayment } from "../../context/PaymentContext";
 import { IoArrowForward } from "react-icons/io5";
+
+// Temporary kill switch while the PayMongo credentials are invalid.
+// Flip to true to bring back the original top-up UI below.
+const TOPUPS_AVAILABLE = false;
 
 const packs = [
   {
@@ -62,6 +66,53 @@ export default function PaymentModal() {
   }, [showPayment]);
 
   if (!showPayment) return null;
+
+  if (!TOPUPS_AVAILABLE) {
+    return (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/90 backdrop-blur-md animate-in fade-in duration-300"
+        onClick={() => setShowPayment(false)}
+      >
+        <div
+          className="relative w-full max-w-lg border bg-black border-neutral-700/50 rounded-2xl shadow-2xl overflow-hidden"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            onClick={() => setShowPayment(false)}
+            className="absolute top-6 right-6 cursor-pointer p-2 rounded-lg bg-neutral-800/40 border border-neutral-700/50 text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-all z-20"
+          >
+            <MdClose size={20} />
+          </button>
+
+          <div className="px-6 py-12 sm:px-12">
+            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-neutral-700/50 bg-neutral-800/40 text-neutral-400">
+              <MdOutlineInfo size={24} />
+            </div>
+
+            <div className="text-center">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
+                Payment Maintenance
+              </p>
+              <h2 className="mt-3 font-mono text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                Top-ups are temporarily unavailable
+              </h2>
+              <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-neutral-400">
+                We&apos;re currently restoring our payment provider. Your
+                existing credits are safe — please check back shortly.
+              </p>
+            </div>
+
+            <button
+              onClick={() => setShowPayment(false)}
+              className="mt-8 w-full py-4 rounded-lg bg-white text-black text-[11px] font-bold uppercase tracking-widest cursor-pointer transition-all hover:bg-white/80 active:scale-95"
+            >
+              Back to InterviewSpark
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
